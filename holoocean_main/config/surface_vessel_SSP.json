@@ -1,0 +1,135 @@
+{
+    "name": "WAM-V SSP",
+    "package_name": "Coastline",
+    "world": "HawaiiCoast",
+    "main_agent": "asv0",
+    "ticks_per_sec": 20,
+    "frames_per_sec": false,
+    "window_width":  1280,
+    "window_height": 720,
+    "agents": [
+        {
+        "agent_name": "asv0",
+        "agent_type": "SurfaceVessel",
+        "sensors": [
+            {
+                "sensor_type": "DynamicsSensor",
+                "socket": "Platform",
+                "configuration": {
+                    "UseCOM": true,
+                    "UseRPY": false 
+                },
+                "ros_publish": true
+
+            },
+            {
+                "sensor_type": "DVLSensor",
+                "ros_publish": true,
+                "socket": "Platform",
+                "Hz": 20,
+                "location": [0.0, 0.0, -1.0],
+                "configuration":{
+                    "VelSigma": [0.1,0.1,0.1,0.1]
+                }
+            },
+            {
+                "sensor_type": "IMUSensor",
+                "ros_publish": true,
+                "socket": "Platform",
+                "Hz": 20,
+                "configuration":{
+                    "AccelSigma": [0.01,0.01,0.01],
+                    "AngVelSigma": [0.01,0.01,0.01],
+                    "ReturnBias": true
+                }
+            },
+            {
+                "sensor_type": "GPSSensor",
+                "ros_publish": true,
+                "Hz": 20,
+                "socket": "Platform",
+                "configuration":{
+                    "Sigma": [0.001,0.001,0.001],
+                    "Depth": 0.5,
+                    "DepthSigma": 0.05
+                }
+            },
+            {
+                "sensor_type": "RotationSensor",
+                "socket": "Platform",
+                "Hz": 20,
+                "ros_publish": true
+            },
+            {
+                "sensor_type": "CameraSensor",
+                "ros_publish": true,
+                "sensor_name": "FrontCamera",
+                "socket": "Platform",
+                "location": [1.0, 0.0, 0.1],
+                "rotation": [0.0, 0.0, 0.0],
+                "Hz": 1,
+                "configuration": {
+                        "CaptureWidth": 768,
+                        "CaptureHeight": 480,
+                        "ISO": 1,
+                        "ExposureMethod": "AEM_Manual",
+                        "ExposureMinBrightness": 1.0,
+                        "ExposureMaxBrightness": 1.0,
+                        "ExposureCompensation": 0.0,
+                        "BloomIntensity": 0.0,
+                        "LensFlareIntensity": 0.0,
+                        "ShutterSpeed": 100,
+                        "TargetGamma": 2.2
+                    }
+            },
+            {
+                "sensor_type": "CameraSensor",
+                "ros_publish": true,
+                "sensor_name": "LeftCamera",
+                "socket": "Platform",
+                "location": [1.0, 1.0, 0.1],
+                "rotation": [0.0, 0.0, 90.0],
+                "Hz": 1,
+                "configuration": {
+                        "CaptureWidth": 768,
+                        "CaptureHeight": 480,
+                        "ISO": 1,
+                        "ExposureMethod": "AEM_Manual",
+                        "ExposureMinBrightness": 1.0,
+                        "ExposureMaxBrightness": 1.0,
+                        "ExposureCompensation": 0.0,
+                        "BloomIntensity": 0.0,
+                        "LensFlareIntensity": 0.0,
+                        "ShutterSpeed": 100,
+                        "TargetGamma": 2.2
+                    }
+                },
+                        {
+                "sensor_type": "CameraSensor",
+                "ros_publish": true,
+                "sensor_name": "RightCamera",
+                "socket": "Platform",
+                "location": [1.0, -1.0, 0.1],
+                "rotation": [0.0, 0.0, -90.0],
+                "Hz": 1,
+                "configuration": {
+                        "CaptureWidth": 768,
+                        "CaptureHeight": 480,
+                        "ISO": 1,
+                        "ExposureMethod": "AEM_Manual",
+                        "ExposureMinBrightness": 1.0,
+                        "ExposureMaxBrightness": 1.0,
+                        "ExposureCompensation": 0.0,
+                        "BloomIntensity": 0.0,
+                        "LensFlareIntensity": 0.0,
+                        "ShutterSpeed": 100,
+                        "TargetGamma": 2.2
+                    }
+            }
+        ],
+        "control_scheme": 1,  
+        "location": [24.0, 657.0, 0.0],
+        "rotation": [0,0,90]
+        }
+    ]
+}
