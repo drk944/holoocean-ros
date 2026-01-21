@@ -153,14 +153,14 @@ class HolooceanInterface():
 
             if agent_name in self.fossen_agents:
                 command = self.fossen.update(agent_name, self.state) #Calculate accelerations to be applied to HoloOcean agent
+                # Draw the autopilot arrows
+                self.draw_arrow(agent_name)
             else:
                 # This is the case for the general agent without fossen Dynamics
                 command = self.agent_commands[agent_name]
 
             self.env.act(agent_name, command)
 
-            # Draw the autopilot arrows
-            self.draw_arrow(agent_name)
             
 
         self.state = self.env.tick() #To publish data to ros correctly, we should only tick the enviornment once each step
@@ -301,10 +301,11 @@ class HolooceanInterface():
         y_end = pos[1] - 3 * np.sin(heading_rad)
         self.env.draw_arrow(pos.tolist(), end=[x_end, y_end, pos[2]], color=[0,0,255], thickness=10, lifetime=self.get_period()+0.01)
 
-    def draw_debug_points(self, points, color, thickness, lifetime):
+    def draw_debug_points(self, points, colors, thickness, lifetime):
         # points: list of [x, y, z]
         # color: [r, g, b] (0-255)
-        for point in points:        # Issue while developing, unable to pass list of points, so drawing one at a time
+        for i, point in enumerate(points):        # Issue while developing, unable to pass list of points, so drawing one at a time
+            color = colors[i]
             self.env.draw_point(
                 loc=point,
                 color=color,
