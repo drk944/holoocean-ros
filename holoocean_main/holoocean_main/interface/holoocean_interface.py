@@ -29,6 +29,8 @@ class HolooceanInterface():
         scenario = holoocean.packagemanager.load_scenario_file(scenario_path)
         # TODO update holoocean to acccepth the scenario file path
         self.env = holoocean.make(scenario_cfg=scenario, show_viewport=show_viewport)
+        self.env.fft_wave_scalars({"WindSpeed": 2, "WaveSpeed": 1.8}) # Hard coded wave params
+        # TODO: Make these configurable
         self.state = self.env.tick()
         self.scenario = self.env._scenario
         self.render_quality = render_quality
@@ -145,7 +147,6 @@ class HolooceanInterface():
         Step the holoocean enviornment and the vehicle dynamics 
         Return the state
         """
-        
         # for agent in self.scenario.get("agents", []):
         # TODO this should work with spawned agents. Need to double check
         for agent_name in self.env.agents:

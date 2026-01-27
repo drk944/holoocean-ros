@@ -53,7 +53,7 @@ def generate_launch_description():
     bag_node = launch.actions.ExecuteProcess(
             cmd=[
                 'ros2', 'bag', 'record', '-a', 
-                '-o', 'holoocean_island_loop_no_waves',
+                '-o', 'holoocean_island_loop_waves',
                 '--max-bag-duration', "120"  # Split bags every 2 minutes
             ],
             output='screen'

@@ -1,12 +1,13 @@
 {
     "name": "WAM-V SSP",
-    "package_name": "Coastline",
+    "package_name": "CoastlineWaves",
     "world": "HawaiiCoast",
     "main_agent": "asv0",
     "ticks_per_sec": 20,
     "frames_per_sec": false,
     "window_width":  1280,
     "window_height": 720,
+    "fft_waves": {"sea_state": 0},
     "agents": [
         {
         "agent_name": "asv0",
@@ -53,6 +54,12 @@
                     "Depth": 0.5,
                     "DepthSigma": 0.05
                 }
+            },
+            {
+                "sensor_type": "PoseSensor",
+                "ros_publish": true,
+                "Hz": 20,
+                "socket": "Platform"
             },
             {
                 "sensor_type": "RotationSensor",
